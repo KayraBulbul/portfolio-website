@@ -122,6 +122,7 @@ button {
 
 /* Inline links inside running text share one treatment: orange underline. */
 .intro a,
+.about a,
 .page-head a,
 .footer-intro a,
 .facts__links a,
@@ -134,6 +135,7 @@ button {
 }
 
 .intro a:hover,
+.about a:hover,
 .page-head a:hover,
 .facts__links a:hover,
 .prose a:hover {

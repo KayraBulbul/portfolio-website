@@ -96,10 +96,12 @@ export default function Home() {
         <div className="about">
           <p>
             I&apos;m studying a Bachelor of Computer Science at RMIT, with minors
-            in Enterprise Systems Development and Data Science. Most of my recent
-            work has been ETL and ELT pipelines, data warehouses on SQL Server and
-            PostgreSQL, and Node and Express APIs in TypeScript. I&apos;ve also been writing
-            C and C++ to understand what&apos;s actually happening under the hood.
+            in Enterprise Systems Development and Data Science. I&apos;m most interested
+            in systems and infrastructure engineering so a lot of my current work
+            (i.e. <Link to="/projects/trail">Trail</Link> and{" "}
+            <Link to="/projects/distributed-chat-app">Distributed chat app</Link>){" "}
+            has been focused on those concepts. I&apos;ve been writing a lot in
+            languages like Go, C, Odin, and Rust most recently.
           </p>
           <p>
             When I&apos;m not breaking my Hyprland setup (I use Arch, btw),
