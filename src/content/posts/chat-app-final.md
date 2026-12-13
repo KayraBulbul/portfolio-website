@@ -1,7 +1,7 @@
 ---
 title: Distributed Chat App - Complete
 date: 2026-09-11
-description: Outling the chat system I built, focusing on the infrastructure involved.
+description: Outlining the chat system I built, focusing on the infrastructure involved.
 tags: go, postgres, redis, prometheus, grafana, typescript, docker, caddy
 published: true
 ---
@@ -18,22 +18,14 @@ I think this is my first official devlog regarding this project. I have mentione
 
 The stack consists of:
 
-**Frontend**:
-- React
-- TypeScript
-
-**Backend**:
-- Go
-- Docker
-- Caddy
-- Redis
-- PostgreSQL
-- Prometheus
-- Grafana
+- **Frontend:** React, TypeScript
+- **Backend:** Go, PostgreSQL, Redis
+- **Infrastructure:** Docker, Caddy
+- **Monitoring:** Prometheus, Grafana
 
 ### How It Works
 
-A really basic vite react up as the frontend to act as a client, barely did anything to it and it's pretty simple. If you want to see what it looks like, you can find a screenshot in the actual project page for this project [here](https://kayrabulbul.dev/projects/distributed-chat-app). 
+A really basic vite react app as the frontend to act as a client, barely did anything to it and it's pretty simple. If you want to see what it looks like, you can find a screenshot in the actual project page for this project [here](https://kayrabulbul.dev/projects/distributed-chat-app). 
 
 Everything is actually run on Docker, this includes the database, Caddy, Redis, Prometheus and Grafana. Each server on start up subscribes to a Redis channel and this is how messages are distributed to all servers. From there the server broadcasts the messages to all clients connected. Every time a client writes a message, it is both stored in the database and published to the Redis channel.
 
