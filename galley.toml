@@ -1,0 +1,60 @@
+# Galley configuration
+
+[site]
+name = "Portfolio Website"
+content_dir = "src/content/posts"
+extension = "md"
+sort_by = "date"
+sort_desc = true
+
+[frontmatter]
+format = "yaml"
+quote_strings = "never"
+
+[[frontmatter.fields]]
+name = "title"
+kind = "string"
+required = true
+style = "csv"
+
+[[frontmatter.fields]]
+name = "date"
+kind = "date"
+required = true
+default = "today"
+style = "csv"
+
+[[frontmatter.fields]]
+name = "description"
+kind = "string"
+required = false
+style = "csv"
+
+[[frontmatter.fields]]
+name = "tags"
+kind = "list"
+required = false
+style = "csv"
+
+[template]
+body = """
+## {title}
+
+## What I changed
+
+
+## What I learned
+
+
+## Next steps
+
+"""
+
+[preview]
+command = "npm run dev"
+url = "http://localhost:{port}/devlog/{slug}"
+default_port = 5173
+
+[ai]
+harness = "agy"
+auto_approve = false

@@ -11,7 +11,6 @@ export type PostMetadata = {
   date: string;
   description: string;
   tags: string[];
-  published: boolean;
 };
 
 export type Post = {
@@ -24,10 +23,10 @@ function parsePosts(): Post[] {
   let posts: Post[] = [];
 
   allPosts.forEach(([path, rawMarkdown]) => {
-    const lines = rawMarkdown.split("\n");
+    const lines = rawMarkdown.replace(/\r\n/g, "\n").split("\n");
     const linesWithoutOpeningMarker = lines.slice(1);
     const closingMarkerIndex = linesWithoutOpeningMarker.findIndex(
-      (n) => n === "---",
+      (n) => n.trim() === "---",
     );
 
     const metadataBlock = linesWithoutOpeningMarker
@@ -48,6 +47,7 @@ function parsePosts(): Post[] {
 
     for (let line of parsedMetadata) {
       const colonIndex = line.indexOf(":");
+      if (colonIndex === -1) continue;
       const key = line.slice(0, colonIndex).trim();
       const value = line.slice(colonIndex + 1).trim();
 
@@ -55,11 +55,13 @@ function parsePosts(): Post[] {
     }
 
     const postMetadata: PostMetadata = {
-      title: metadataObject.title,
-      date: metadataObject.date,
-      description: metadataObject.description,
-      tags: metadataObject.tags.split(",").map((n) => n.trim()),
-      published: metadataObject.published === "true",
+      title: metadataObject.title ?? "",
+      date: metadataObject.date ?? "",
+      description: metadataObject.description ?? "",
+      tags: (metadataObject.tags ?? "")
+        .split(",")
+        .map((n) => n.trim())
+        .filter(Boolean),
     };
 
     posts.push({
@@ -69,10 +71,9 @@ function parsePosts(): Post[] {
     });
   });
 
-  const filterdPosts = posts.filter((n) => n.metadata.published === true);
-  filterdPosts.sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
+  posts.sort((a, b) => b.metadata.date.localeCompare(a.metadata.date));
 
-  return filterdPosts;
+  return posts;
 }
 
 const posts = parsePosts();
