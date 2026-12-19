@@ -1,7 +1,7 @@
 ---
-title: Plans For The Future
+title: Grad Job Anxiety, AI, and Finding a Niche
 date: 2026-12-20
-description: My thoughts and opinions on moving forward as I get closer to graduation.
+description: Thoughts heading into my final year about internship rejections, grad job anxiety, using AI while still learning under the hood, and choosing between systems, infrastructure, and game dev.
 tags: systems, AI, job
 ---
 
