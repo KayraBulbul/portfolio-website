@@ -1,23 +1,18 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
   <title>Kayra Bulbul monogram</title>
   <style>
-    :root {
+    svg {
       color-scheme: light dark;
-      --color-paper: #fcfcfb;
-      --color-ink: #1d2024;
-      --color-accent: #f2711c;
     }
 
     @media (prefers-color-scheme: dark) {
-      :root {
-        --color-paper: #15171a;
-        --color-ink: #e9eaec;
-        --color-accent: #ff8a3d;
-      }
+      .paper { fill: #15171a; }
+      .ink { fill: #e9eaec; }
+      .accent { fill: #ff8a3d; }
     }
   </style>
-  <rect width="64" height="64" fill="var(--color-paper)" />
-  <path d="M10 8h11v48H10z" fill="var(--color-ink)" />
-  <path d="m19 31 22-23h14L27 37z" fill="var(--color-accent)" />
-  <path d="m20 30 35 26H39L15 36z" fill="var(--color-ink)" />
+  <rect class="paper" width="64" height="64" fill="#fcfcfb" />
+  <path class="ink" d="M10 8h11v48H10z" fill="#1d2024" />
+  <path class="accent" d="m19 31 22-23h14L27 37z" fill="#f2711c" />
+  <path class="ink" d="m20 30 35 26H39L15 36z" fill="#1d2024" />
 </svg>
