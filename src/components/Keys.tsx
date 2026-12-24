@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toggleTheme } from "../lib/theme";
 
@@ -18,6 +18,7 @@ function move(step: number) {
 export default function Keys() {
   const navigate = useNavigate();
   const [on, setOn] = useState(true);
+  const bar = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!on) return;
@@ -25,8 +26,12 @@ export default function Keys() {
     function handleKeyDown(event: KeyboardEvent) {
       if (event.ctrlKey || event.metaKey || event.altKey) return;
       if ((event.target as HTMLElement).tagName === "INPUT") return;
+      // CSS hides the bar on small and touch screens, and then nothing can turn the keys off.
+      if (!bar.current?.offsetWidth) return;
 
-      if (event.key in pages) navigate(pages[event.key]);
+      const page = pages[event.key];
+      // Like a link, going to the current page adds nothing to the history.
+      if (page) navigate(page, { replace: page === window.location.pathname });
       else if (event.key === "j") move(1);
       else if (event.key === "k") move(-1);
       else if (event.key === "t" && !event.repeat) toggleTheme();
@@ -45,7 +50,7 @@ export default function Keys() {
   if (!on) return null;
 
   return (
-    <div className="keys">
+    <div ref={bar} className="keys">
       <ul className="page" aria-label="Keyboard shortcuts">
         <li><kbd>j k</kbd> move</li>
         <li><kbd>enter</kbd> open</li>
