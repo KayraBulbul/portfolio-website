@@ -13,9 +13,9 @@ function fromCode(code: number): Weather {
 export async function getMelbourneWeather() {
   const response = await fetch(URL);
   if (!response.ok) throw new Error(`Weather request failed with ${response.status}`);
-  const { current } = await response.json();
-  return {
-    celsius: Math.round(current.temperature_2m),
-    weather: fromCode(current.weather_code),
-  };
+  const { temperature_2m, weather_code } = (await response.json()).current;
+  if (!Number.isFinite(temperature_2m) || !Number.isFinite(weather_code)) {
+    throw new Error("Weather response is missing its values");
+  }
+  return { celsius: Math.round(temperature_2m), weather: fromCode(weather_code) };
 }
