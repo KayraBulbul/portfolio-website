@@ -4,6 +4,12 @@ const allProjectFiles = import.meta.glob<string>("../content/projects/*.md", {
   eager: true,
 });
 
+const drawings = import.meta.glob<string>("../content/projects/*.txt", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
+
 export type ProjectMetadata = {
   title: string;
   description: string;
@@ -20,6 +26,7 @@ export type Project = {
   slug: string;
   metadata: ProjectMetadata;
   content: string;
+  art?: string;
 };
 
 function optionalValue(value: string | undefined) {
@@ -78,6 +85,7 @@ function parseProject(path: string, rawMarkdown: string): Project {
       order: Number.parseInt(metadataObject.order, 10) || Number.MAX_SAFE_INTEGER,
     },
     content: lines.slice(closingMarkerIndex + 1).join("\n").trim(),
+    art: drawings[path.replace(/\.md$/, ".txt")]?.trimEnd(),
   };
 }
 

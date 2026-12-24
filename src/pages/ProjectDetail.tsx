@@ -17,12 +17,17 @@ export default function ProjectDetail() {
     );
   }
 
-  const { metadata, content } = project;
+  const { metadata, content, art } = project;
 
   return (
     <article className="page">
       <header className="pane">
         <h1 className="pane__title">{metadata.title}</h1>
+        {art && (
+          <pre className="ascii art" aria-hidden="true">
+            {art}
+          </pre>
+        )}
         <p>{metadata.description}</p>
         <dl className="facts">
           <div>

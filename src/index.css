@@ -411,6 +411,17 @@ button {
   }
 }
 
+/* Project drawings */
+
+/* Drawings are at most 59 characters, or 29.5em, so this fits any phone. */
+.art {
+  font-size: min(1em, (100vw - 8ch - 2px) / 30);
+  width: max-content;
+  max-width: 100%;
+  margin: 0 auto var(--line);
+  color: var(--accent);
+}
+
 .facts {
   display: grid;
   gap: 0 3ch;
