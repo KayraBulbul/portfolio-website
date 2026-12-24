@@ -107,14 +107,20 @@ export function paint(scene: Scene, seconds: number, weather: Weather, night: bo
     }
   }
 
+  // The sun sits beside the name, or above it and smaller when there is no room.
+  const beside = nameLeft > 20;
+
   if (!wet) {
     // The sun is a full disc. The moon is the same disc with a bite out of it.
-    const sunX = Math.min(cols - 14, middle + 80);
+    const radius = beside ? 4 : 3;
+    const sunX = Math.min(cols - 12, middle + 80);
+    const sunY = beside ? 6 : 3;
     for (let y = -4; y <= 4; y++) {
       for (let x = -10; x <= 10; x++) {
         const distance = Math.hypot(x / 2.4, y);
-        const bite = night && Math.hypot((x + 5) / 2.4, y) < 3.6;
-        if (distance < 4 && !bite) put(grid, sunX + x, 6 + y, "@%#*"[Math.floor(distance)], "accent");
+        const bite = night && Math.hypot((x + 5) / 2.4, y) < radius * 0.9;
+        const char = "@%#*"[Math.floor(distance) + 4 - radius];
+        if (distance < radius && !bite) put(grid, sunX + x, sunY + y, char, "accent");
       }
     }
   }
@@ -129,7 +135,7 @@ export function paint(scene: Scene, seconds: number, weather: Weather, night: bo
 
   // Keep the sky behind the name empty so the letters stay readable. When the
   // name nearly fills the width, clear the whole row so no slivers are left over.
-  const clearFrom = nameLeft < 24 ? 0 : nameLeft;
+  const clearFrom = beside ? nameLeft : 0;
   for (let y = NAME_TOP; y < nameBottom; y++) grid[y]?.fill(undefined, clearFrom, cols - clearFrom);
 
   city.forEach((row, y) =>
