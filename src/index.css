@@ -345,7 +345,13 @@ button {
 
 .scene__caption {
   display: flex;
-  gap: 3ch;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 0 3ch;
+}
+
+.scene__caption span {
+  margin-right: auto;
 }
 
 .intro {
