@@ -26,7 +26,12 @@ export default function Footer() {
             <div key={label}>
               <dt>{label}</dt>
               <dd>
-                <a className="link" href={href} target="_blank" rel="noreferrer">
+                <a
+                  className="link"
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                >
                   {text}
                 </a>
               </dd>
