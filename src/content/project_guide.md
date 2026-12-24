@@ -31,7 +31,7 @@ To give a project a drawing, add a text file with the same name next to its
 Markdown file, such as `trail.txt` for `trail.md`. The homepage preview and the
 project page both show it. Keep it to 59 columns and 14 lines so it fits phones
 and the preview pane, and use ASCII, box-drawing, or block characters because
-those are the ones in the font files.
+those are the ones in the font files. The triangles `▸` and `▾` are two columns wide.
 
 Put screenshots and GIFs in `public/projects`, then add them with normal
 Markdown image syntax. The optional quoted title becomes the visible caption:
