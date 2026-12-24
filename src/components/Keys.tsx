@@ -31,7 +31,8 @@ export default function Keys() {
 
       const page = pages[event.key];
       // Like a link, going to the current page adds nothing to the history.
-      if (page) navigate(page, { replace: page === window.location.pathname });
+      const { pathname, hash } = window.location;
+      if (page) navigate(page, { replace: page === pathname + hash });
       else if (event.key === "j") move(1);
       else if (event.key === "k") move(-1);
       else if (event.key === "t" && !event.repeat) toggleTheme();
