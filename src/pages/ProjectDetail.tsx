@@ -36,7 +36,7 @@ export default function ProjectDetail() {
           </div>
           {metadata.liveUrl && (
             <div>
-              <dt>Live site</dt>
+              <dt>{metadata.liveLabel}</dt>
               <dd>
                 <ExternalLink href={metadata.liveUrl} />
               </dd>

@@ -21,7 +21,8 @@ order: 7
 Write the full project description here.
 ```
 
-`repositoryUrl` and `liveUrl` are optional. Set `homepage` to
+`repositoryUrl` and `liveUrl` are optional. `liveUrl` is labelled "Live site"
+unless you add a `liveLabel`, such as `liveLabel: Playable demo`. Set `homepage` to
 `false` to keep a published project off the homepage, or set `published` to
 `false` to keep a draft out of the site. The homepage shows the first six
 eligible projects. Featured projects appear first on both the homepage and the
