@@ -66,7 +66,7 @@ function normalizeStandaloneYouTubeLinks(content: string) {
 
 function YouTubeEmbed({ src }: { src: string }) {
   return (
-    <figure className="prose-figure prose-figure--video">
+    <figure className="prose-figure">
       <div className="prose-video">
         <iframe
           src={src}
@@ -82,9 +82,6 @@ function YouTubeEmbed({ src }: { src: string }) {
 }
 
 const markdownComponents: Components = {
-  h1: ({ children }) => <h1 className="prose-h1">{children}</h1>,
-  h2: ({ children }) => <h2 className="prose-h2">{children}</h2>,
-  h3: ({ children }) => <h3 className="prose-h3">{children}</h3>,
   p: ({ node, children }) => {
     const onlyChild =
       node?.children.length === 1 ? node.children[0] : undefined;
@@ -114,47 +111,23 @@ const markdownComponents: Components = {
       }
     }
 
-    return <p className="prose-p">{children}</p>;
+    return <p>{children}</p>;
   },
   a: ({ href, children }) => (
     <a
       href={href}
       target={href?.startsWith("http") ? "_blank" : undefined}
       rel={href?.startsWith("http") ? "noreferrer" : undefined}
-      className="prose-link"
     >
       {children}
     </a>
   ),
-  img: ({ src, alt }) => (
-    <img className="prose-image" src={src} alt={alt ?? ""} loading="lazy" />
-  ),
-  ul: ({ children }) => (
-    <ul className="prose-list prose-list--unordered">{children}</ul>
-  ),
-  ol: ({ children }) => (
-    <ol className="prose-list prose-list--ordered">{children}</ol>
-  ),
-  li: ({ children }) => <li>{children}</li>,
-  blockquote: ({ children }) => (
-    <blockquote className="prose-quote">{children}</blockquote>
-  ),
-  hr: () => <hr className="prose-rule" />,
-  strong: ({ children }) => <strong>{children}</strong>,
-  pre: ({ children }) => <pre className="prose-code-block">{children}</pre>,
+  img: ({ src, alt }) => <img src={src} alt={alt ?? ""} loading="lazy" />,
   code: ({ className, children }: { className?: string; children?: ReactNode }) => {
     const isBlockCode =
       className?.includes("language-") || className?.includes("hljs");
 
-    return (
-      <code
-        className={
-          isBlockCode ? "prose-code" : "prose-code prose-code--inline"
-        }
-      >
-        {children}
-      </code>
-    );
+    return <code className={isBlockCode ? undefined : "prose-code--inline"}>{children}</code>;
   },
 };
 
