@@ -37,10 +37,6 @@ ink on grey paper, and one red.
 
 Ink, muted, accent, and water all meet 4.5:1 contrast on paper and surface.
 
-`npm run dev` adds a colour switcher in the bottom right corner, and `p` steps
-through the sets. They live in `src/dev/palettes.css` and are left out of builds.
-To adopt one, copy its values into `tokens.css`.
-
 ## Type
 
 **Iosevka**, the font Kayra's own terminal uses. It is served from
