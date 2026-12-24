@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import BigTitle from "../components/BigTitle";
 
 type NotFoundProps = {
   title?: string;
@@ -13,7 +14,7 @@ export default function NotFound({
 }: NotFoundProps) {
   return (
     <div className="page page-head">
-      <h1>404</h1>
+      <BigTitle>404</BigTitle>
       <p>
         {title}. The link may be out of date.{" "}
         <Link to={backTo} className="link">

@@ -386,6 +386,18 @@ button {
   max-width: var(--measure);
 }
 
+.big-title {
+  margin-bottom: var(--line);
+}
+
+/* The longest title, "Projects", is 94 characters, or 47em, wide. */
+.big-title .ascii {
+  display: block;
+  text-shadow: 0.6px 0 currentColor;
+  font-size: min(14px, round(down, (100vw - 4ch) / 47, 2px));
+  line-height: 1.2;
+}
+
 .filters__controls {
   display: grid;
   gap: var(--line) 2ch;

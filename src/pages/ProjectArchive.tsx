@@ -1,3 +1,4 @@
+import BigTitle from "../components/BigTitle";
 import FilterBar from "../components/FilterBar";
 import ProjectRow from "../components/ProjectRow";
 import { useFilter } from "../hooks/useFilter";
@@ -13,7 +14,7 @@ export default function ProjectArchive() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Projects</h1>
+        <BigTitle>Projects</BigTitle>
         <p>
           Things I&apos;ve built, from coursework to hackathons. Each one has a
           write-up of how it works and what I learned.

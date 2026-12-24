@@ -1,3 +1,4 @@
+import BigTitle from "../components/BigTitle";
 import FilterBar from "../components/FilterBar";
 import PostRow from "../components/PostRow";
 import { useFilter } from "../hooks/useFilter";
@@ -13,7 +14,7 @@ export default function Devlog() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Devlog</h1>
+        <BigTitle>Devlog</BigTitle>
         <p>Notes on what I&apos;m building, the tools I&apos;m using, and what I&apos;m learning.</p>
       </header>
 
