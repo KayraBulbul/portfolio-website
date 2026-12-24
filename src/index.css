@@ -319,8 +319,11 @@ button {
   position: relative;
   height: 38lh;
   overflow: hidden;
+  background: var(--paper);
   font-size: min(14px, round(down, 100vw / 36, 2px));
   line-height: 1.2;
+  /* Forced colours put a solid box behind text, which would hide the layers below. */
+  forced-color-adjust: none;
 }
 
 .scene__art pre {
