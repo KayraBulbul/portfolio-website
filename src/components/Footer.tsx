@@ -6,7 +6,7 @@ const links = [
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/kayra-bulbul-62834619a/",
-    text: "kayra-bulbul-62834619a",
+    text: "Kayra Bulbul",
   },
   { label: "X", href: "https://x.com/kayrabulbuldev", text: "@kayrabulbuldev" },
 ];
