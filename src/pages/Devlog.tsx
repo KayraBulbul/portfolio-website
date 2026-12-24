@@ -1,3 +1,4 @@
+import BigTitle from "../components/BigTitle";
 import FilterBar from "../components/FilterBar";
 import PostRow from "../components/PostRow";
 import { useFilter } from "../hooks/useFilter";
@@ -13,7 +14,7 @@ export default function Devlog() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Devlog</h1>
+        <BigTitle>Devlog</BigTitle>
         <p>Notes on what I&apos;m building, the tools I&apos;m using, and what I&apos;m learning.</p>
       </header>
 
@@ -35,15 +36,15 @@ export default function Devlog() {
       </p>
 
       {filter.results.length > 0 ? (
-        <ul className="rows">
+        <ul className="rows rows--spaced">
           {filter.results.map((post) => (
             <li key={post.slug}>
-              <PostRow post={post} showDescription />
+              <PostRow post={post} />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="empty">No posts match. Try a different search or clear the filters.</p>
+        <p>No posts match. Try a different search or clear the filters.</p>
       )}
     </div>
   );

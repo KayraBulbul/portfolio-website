@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import MarkdownContent from "../components/MarkdownContent";
 import NotFound from "./NotFound";
 import { formatDate } from "../lib/format";
@@ -15,25 +15,27 @@ export default function DevlogPost() {
   const { metadata, content } = post;
 
   return (
-    <article className="page article">
-      <Link to="/devlog" className="back-link">
-        Devlog
-      </Link>
-
-      <header className="article-head">
-        <time className="article-date" dateTime={metadata.date}>
-          {formatDate(metadata.date)}
-        </time>
-        <h1>{metadata.title}</h1>
-        <p className="article-lede">{metadata.description}</p>
-        <ul className="tags" aria-label="Tags">
-          {metadata.tags.map((tag) => (
-            <li key={tag}>{tag}</li>
-          ))}
-        </ul>
+    <article className="page">
+      <header className="pane">
+        <h1 className="pane__title">{metadata.title}</h1>
+        <p>{metadata.description}</p>
+        <dl className="facts">
+          <div>
+            <dt>Posted</dt>
+            <dd>
+              <time dateTime={metadata.date}>{formatDate(metadata.date)}</time>
+            </dd>
+          </div>
+          {metadata.tags.length > 0 && (
+            <div>
+              <dt>Tags</dt>
+              <dd>{metadata.tags.join(", ")}</dd>
+            </div>
+          )}
+        </dl>
       </header>
 
-      <div className="prose">
+      <div className="prose prose--article">
         <MarkdownContent content={content} />
       </div>
     </article>

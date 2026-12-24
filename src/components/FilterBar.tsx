@@ -33,7 +33,7 @@ export default function FilterBar({
   useEffect(() => {
     if (!isOpen) return;
 
-    function handlePointerDown(event: PointerEvent) {
+    function closeIfOutside(event: Event) {
       if (!containerRef.current?.contains(event.target as Node)) {
         setIsOpen(false);
       }
@@ -45,10 +45,12 @@ export default function FilterBar({
       }
     }
 
-    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("pointerdown", closeIfOutside);
+    document.addEventListener("focusin", closeIfOutside);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("pointerdown", closeIfOutside);
+      document.removeEventListener("focusin", closeIfOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
@@ -86,16 +88,7 @@ export default function FilterBar({
             onClick={() => setIsOpen((open) => !open)}
           >
             {buttonText}
-            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
-              <path
-                d="m3 4.5 3 3 3-3"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <span aria-hidden="true">{isOpen ? "▴" : "▾"}</span>
           </button>
 
           {isOpen && (
@@ -133,6 +126,7 @@ export default function FilterBar({
               <div className="dropdown__footer">
                 <button
                   type="button"
+                  className="link"
                   onClick={() => {
                     onClear();
                     setOptionQuery("");
@@ -150,7 +144,7 @@ export default function FilterBar({
       {selected.length > 0 && (
         <p className="filters__summary">
           Filtered by {selected.join(", ")}.{" "}
-          <button type="button" onClick={onClear}>
+          <button type="button" className="link" onClick={onClear}>
             Clear filters
           </button>
         </p>

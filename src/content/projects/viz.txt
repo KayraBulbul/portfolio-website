@@ -1,0 +1,14 @@
+▾main                          src/main.rs:40
+├─▾run_scan                    src/main.rs:70
+│ └─▾scan_project              src/lib.rs:26
+│   ├─▸collect_files           src/walker.rs:25
+│   ├─▸cache_path_for          src/cache.rs:44
+│   ├─• load_if_fresh           src/cache.rs:56
+│   ├─▾analyze_files           src/analyze/mod.rs:130
+│   │ ├─▾parse_single_file     src/analyze/mod.rs:460
+│   │ │ ├─• extractor_for       src/analyze/mod.rs:116
+│   │ │ ├─• warn ×5             src/analyze/mod.rs:931
+│   │ │ └─▸extract_cpp_best ×3 src/analyze/mod.rs:543
+│   │ └─▸resolve_graph         src/analyze/resolver.rs:70
+│   └─• save                    src/cache.rs:88
+└─• is_broken_pipe              src/main.rs:60

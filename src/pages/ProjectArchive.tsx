@@ -1,3 +1,4 @@
+import BigTitle from "../components/BigTitle";
 import FilterBar from "../components/FilterBar";
 import ProjectRow from "../components/ProjectRow";
 import { useFilter } from "../hooks/useFilter";
@@ -13,7 +14,7 @@ export default function ProjectArchive() {
   return (
     <div className="page">
       <header className="page-head">
-        <h1>Projects</h1>
+        <BigTitle>Projects</BigTitle>
         <p>
           Things I&apos;ve built, from coursework to hackathons. Each one has a
           write-up of how it works and what I learned.
@@ -38,7 +39,7 @@ export default function ProjectArchive() {
       </p>
 
       {filter.results.length > 0 ? (
-        <ul className="rows">
+        <ul className="rows rows--spaced">
           {filter.results.map((project) => (
             <li key={project.slug}>
               <ProjectRow project={project} />
@@ -46,7 +47,7 @@ export default function ProjectArchive() {
           ))}
         </ul>
       ) : (
-        <p className="empty">
+        <p>
           No projects match. Try a different search or clear the filters.
         </p>
       )}

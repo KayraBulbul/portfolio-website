@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import Keys from "./components/Keys";
 
 import Home from "./pages/Home";
 import Devlog from "./pages/Devlog";
@@ -14,23 +15,9 @@ function ScrollManager() {
   const { pathname, hash } = useLocation();
 
   useEffect(() => {
-    window.requestAnimationFrame(() => {
-      const behavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-        ? "auto"
-        : "smooth";
-
-      if (hash) {
-        const target = document.getElementById(hash.slice(1));
-
-        if (target) {
-          target.scrollIntoView({ behavior, block: "start" });
-        }
-
-        return;
-      }
-
-      window.scrollTo({ top: 0, behavior });
-    });
+    const target = hash && document.getElementById(hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo(0, 0);
   }, [pathname, hash]);
 
   return null;
@@ -38,10 +25,10 @@ function ScrollManager() {
 
 export default function App() {
   return (
-    <div className="site-shell">
+    <div className="shell">
       <ScrollManager />
       <Navbar />
-      <main className="site-main">
+      <main>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/devlog" element={<Devlog />} />
@@ -52,6 +39,7 @@ export default function App() {
         </Routes>
       </main>
       <Footer />
+      <Keys />
     </div>
   );
 }

@@ -2,61 +2,41 @@
 :root {
   color-scheme: light;
 
-  --color-paper: #fcfcfb;
-  --color-surface: #f1f2f3;
-  --color-ink: #1d2024;
-  --color-muted: #62676f;
-  --color-rule: #e3e5e8;
-  --color-accent: #f2711c;
-  --color-accent-text: #c2410c;
-  --color-accent-wash: #fdeee4;
-  --color-code: #1d2024;
+  --paper: #f0f0ee;
+  --surface: #dfdfdc;
+  --ink: #161616;
+  --muted: #525250;
+  --rule: #a9a9a5;
+  --accent: #b01a10;
+  --glow: #d8382c;
+  --water: #3d5a6b;
 
-  --font-sans: "Atkinson Hyperlegible Next", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Atkinson Hyperlegible Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --font: "Iosevka", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
 
-  /* Classic scale: 14 / 17 / 20 / 24 / 32 / clamp for the intro */
-  --text-sm: 0.875rem;
-  --text-base: 1.0625rem;
-  --text-md: 1.25rem;
-  --text-lg: 1.5rem;
-  --text-xl: 2rem;
-  --text-intro: clamp(1.5rem, 1.1rem + 1.6vw, 2.125rem);
-  --text-intro-sub: clamp(1.125rem, 1rem + 0.5vw, 1.375rem);
+  /* One size for all text. Spacing is counted in characters (ch) and lines. */
+  --size: 1rem;
+  --line: 1.5rem;
+  --gutter: 2ch;
+  --page: 112ch;
+  --measure: 76ch;
+}
 
-  --leading-body: 1.6;
-  --leading-tight: 1.25;
-
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.5rem;
-  --space-6: 2rem;
-  --space-7: 3rem;
-  --space-8: 4.5rem;
-  --space-9: 7rem;
-
-  --page-gutter: clamp(1.25rem, 5vw, 2rem);
-  --page-max: 44rem;
-
-  --radius-input: 6px;
-  --radius-block: 8px;
-  --radius-pill: 999px;
-
-  --dur: 140ms;
+@media (min-width: 60rem) {
+  :root {
+    --size: 1.125rem;
+    --line: 1.6875rem;
+  }
 }
 
 .dark {
   color-scheme: dark;
 
-  --color-paper: #15171a;
-  --color-surface: #1e2125;
-  --color-ink: #e9eaec;
-  --color-muted: #9aa0a8;
-  --color-rule: #2b2f34;
-  --color-accent: #ff8a3d;
-  --color-accent-text: #ff9a55;
-  --color-accent-wash: #2e2118;
-  --color-code: #0f1113;
+  --paper: #121212;
+  --surface: #242424;
+  --ink: #f0f0ee;
+  --muted: #a3a3a0;
+  --rule: #474745;
+  --accent: #ff7a6b;
+  --glow: #ff7a6b;
+  --water: #93b3c4;
 }
