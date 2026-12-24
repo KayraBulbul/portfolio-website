@@ -6,7 +6,7 @@ repositoryUrl: https://github.com/KayraBulbul/distributed-chat-app
 featured: true
 homepage: true
 published: true
-order: 7
+order: 5
 ---
 
 ## What I built

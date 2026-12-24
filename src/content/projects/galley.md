@@ -6,7 +6,7 @@ repositoryUrl: https://github.com/KayraBulbul/galley
 featured: true
 homepage: true
 published: true
-order: 5
+order: 6
 ---
 
 ## What I built
