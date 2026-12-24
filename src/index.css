@@ -505,7 +505,8 @@ button {
   gap: 0 4ch;
 }
 
-.about .pane__title {
+.about .pane__title,
+.skills {
   grid-column: 1 / -1;
 }
 
@@ -518,6 +519,32 @@ button {
 @media (min-width: 60rem) {
   .about {
     grid-template-columns: 26ch 1fr;
+  }
+
+  .about__bird {
+    margin-bottom: 0;
+  }
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--line) 2ch;
+  margin-top: var(--line);
+}
+
+.skills > div {
+  padding-left: 1ch;
+  border-left: 1px solid var(--rule);
+}
+
+.skills dt {
+  color: var(--accent);
+}
+
+@media (min-width: 40rem) {
+  .skills {
+    grid-template-columns: repeat(4, 1fr);
   }
 }
 

@@ -86,15 +86,17 @@ export default function Home() {
               When I&apos;m not breaking my Hyprland setup (I use Arch, btw),
               I&apos;m usually playing video games or watching movies.
             </p>
-            <dl className="facts">
-              {skills.map((group) => (
-                <div key={group.title}>
-                  <dt>{group.title}</dt>
-                  <dd>{group.items.join(", ")}</dd>
-                </div>
-              ))}
-            </dl>
           </div>
+          <dl className="skills">
+            {skills.map((group) => (
+              <div key={group.title}>
+                <dt>{group.title}</dt>
+                {group.items.map((item) => (
+                  <dd key={item}>{item}</dd>
+                ))}
+              </div>
+            ))}
+          </dl>
         </section>
       </div>
     </>
