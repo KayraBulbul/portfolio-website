@@ -290,6 +290,64 @@ button {
   }
 }
 
+/* Home: the Melbourne scene. One stacked layer of text per colour. */
+
+/* Even font sizes keep each character a whole number of pixels wide. The name
+   needs 70 characters, or 35em, and takes two lines below 64rem. */
+.scene__art {
+  position: relative;
+  height: 38lh;
+  overflow: hidden;
+  font-size: min(14px, round(down, 100vw / 36, 2px));
+  line-height: 1.2;
+}
+
+.scene__art pre {
+  position: absolute;
+  inset: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+@media (min-width: 64rem) {
+  .scene__art {
+    height: 32lh;
+  }
+}
+
+@media (min-width: 112rem) {
+  .scene__art {
+    font-size: 16px;
+    line-height: 19px;
+  }
+}
+
+/* The shadow closes hairline gaps between blocks on displays with fractional scaling. */
+.scene__ink {
+  text-shadow: 0.6px 0 currentColor;
+}
+
+.scene__far {
+  color: var(--rule);
+}
+
+.scene__near {
+  color: var(--muted);
+}
+
+.scene__accent {
+  color: var(--glow);
+}
+
+.scene__water {
+  color: var(--water);
+}
+
+.scene__caption {
+  display: flex;
+  gap: 3ch;
+}
+
 .intro {
   max-width: var(--measure);
   padding-block: calc(2 * var(--line)) var(--line);

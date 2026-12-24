@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import PostRow from "../components/PostRow";
 import ProjectRow from "../components/ProjectRow";
+import Scene from "../components/Scene";
 import { getAllPosts } from "../lib/posts";
 import { getAllProjects, getHomepageProjects } from "../lib/projects";
 
@@ -35,6 +36,8 @@ const skills = [
 
 export default function Home() {
   return (
+    <>
+      <Scene />
       <div className="page">
         <section className="intro">
           <h1>I&apos;m Kayra, a computer science student at RMIT in Melbourne.</h1>
@@ -102,5 +105,6 @@ export default function Home() {
           </div>
         </section>
       </div>
+    </>
   );
 }
