@@ -62,7 +62,7 @@ export default function Browser() {
                 >
                   <span className="row__title">{item.title}</span>
                   <span className="row__meta">{item.note}</span>
-                  {item.art && <span className="row__text">{item.description}</span>}
+                  {list.items === projects && <span className="row__text">{item.description}</span>}
                 </Link>
               </li>
             ))}

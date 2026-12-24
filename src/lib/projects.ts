@@ -80,7 +80,7 @@ function parseProject(path: string, rawMarkdown: string): Project {
       technologies,
       repositoryUrl: optionalValue(metadataObject.repositoryUrl),
       liveUrl: optionalValue(metadataObject.liveUrl),
-      liveLabel: metadataObject.liveLabel ?? "Live site",
+      liveLabel: optionalValue(metadataObject.liveLabel) ?? "Live site",
       featured: metadataObject.featured === "true",
       homepage: metadataObject.homepage !== "false",
       published: metadataObject.published === "true",
