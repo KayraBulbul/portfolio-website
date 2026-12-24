@@ -1,68 +1,86 @@
 # Design: Kayra Bulbul portfolio
 
-A clean, text-first personal site for a backend and infrastructure engineer.
-The audience is recruiters and other developers. The site's job is to show real
-work quickly, surface recent writing, and make contact easy.
+A portfolio that looks and works like a terminal program, for a backend and
+infrastructure engineer whose main project is a terminal app. The audience is
+recruiters and other developers. The site's job is to show real work quickly,
+surface recent writing, and make contact easy.
 
 ## Principles
 
-- **One bold moment.** The large intro on the homepage is the only
-  display-size type. The first sentence is set larger in ink and the rest is
-  smaller in muted grey. Its inline links (projects, devlog, get in touch) are the
-  primary navigation. Everything else stays quiet.
-- **Orange is the only colour.** It marks interactivity: link underlines,
-  hover states, focus rings, the current nav item, and selected filters. It is
-  never used for decoration.
-- **Lists, not cards.** Projects and posts are rows separated by 1px rules.
-  The whole row is the link, and hovering turns the title orange.
-- **Structure only where it carries meaning.** No numbered markers, no
-  all-caps labels, no mono labels, and no arrows appended to link text. The
-  back link on detail pages is the one arrow, because it shows direction.
-- **Motion answers the user.** Only colour transitions on hover. Reduced
-  motion disables them.
+- **One font size.** A terminal has one size of text, so this site does too.
+  Weight, colour, and position show hierarchy. Anything bigger has to be drawn
+  with characters, which is how the homepage name and the archive titles are made.
+- **The scene is the one loud thing.** The homepage opens on Melbourne drawn in
+  text, with Kayra's name in the sky. Everything below it stays plain.
+- **Drawings explain.** Each project's drawing shows what the project does: the
+  chat app's is its real architecture, and the maze is a solved depth-first maze.
+- **Reverse video means "you are here".** The current page, the selected row, and
+  keyboard focus swap ink and paper.
+- **It works from the keyboard.** The bar at the bottom lists the keys and can turn
+  them off. It hides on touch screens and narrow windows.
 
 ## Tokens
 
-Canonical values live in `tokens.css`.
+Canonical values live in `tokens.css`. The colours come from Melbourne's older
+W-class trams: bottle green, cream, and ochre.
 
-| Role        | Light     | Dark      |
-| ----------- | --------- | --------- |
-| Paper       | `#fcfcfb` | `#15171a` |
-| Ink         | `#1d2024` | `#e9eaec` |
-| Muted       | `#62676f` | `#9aa0a8` |
-| Rule        | `#e3e5e8` | `#2b2f34` |
-| Accent      | `#f2711c` | `#ff8a3d` |
-| Accent text | `#c2410c` | `#ff9a55` |
+| Role                         | Light     | Dark      |
+| ---------------------------- | --------- | --------- |
+| Paper                        | `#e4ebdf` | `#0f211b` |
+| Surface                      | `#d5dfd0` | `#1a332b` |
+| Ink                          | `#12291f` | `#f1e8cf` |
+| Muted                        | `#4a6054` | `#9db3a4` |
+| Rule                         | `#9db09f` | `#3d5c51` |
+| Accent, for text             | `#7f4a00` | `#f0b63c` |
+| Glow, for the scene only     | `#b87400` | `#f0b63c` |
+| Water, also code strings     | `#2a6573` | `#79b0bb` |
 
-`--color-accent` is for fills and underlines. `--color-accent-text` is for
-orange text, because it meets 4.5:1 contrast on the paper colour.
+Ink, muted, accent, and water all meet 4.5:1 contrast on paper and surface.
 
 ## Type
 
-- **Atkinson Hyperlegible Next** for everything. It was designed by the Braille
-  Institute for legibility, which fits a site whose headline project (Legible)
-  is about readable web pages.
-- **Atkinson Hyperlegible Mono** for code only.
-- Scale: 14 / 17 / 20 / 24 / 32px, plus a fluid 24–34px intro.
-- Body text measure is capped at 38rem.
+**Iosevka**, the font Kayra's own terminal uses. It is served from
+`public/fonts` as regular and bold, cut down to Latin, box-drawing, block, and
+arrow characters (22 KB each). Any other character falls back to a system font
+and will not line up in a drawing.
 
-## Layout and flow
+Text is 16px on phones and 18px from 60rem. Spacing is counted in `ch` and
+`--line`, so everything sits on a character grid.
 
-- A single 44rem column, left-aligned and centred on the page.
-- Header: name (home), Projects, Devlog, Resume (PDF), and a theme toggle. It
-  fits on mobile without a menu.
-- Home: intro, then Projects (homepage projects, without stacks), Devlog
-  (latest 5), and About with skills.
-- The footer is the contact section on every page: a short pitch, the email
-  address as a large link, then social links.
-- Archives (`/projects`, `/devlog`): title search plus a dropdown checklist of
-  technologies or tags, with its own search so it scales as tags grow.
-  Matching is "any selected tag".
-- Detail pages: back link, title, lede, facts (stack, links), then
-  prose. Figures break out to the full column width.
+## The scene
+
+- `src/scene/art.txt` holds the landmarks as named sprites.
+- `src/scene/letters.txt` is the alphabet for big titles. It only has the letters
+  in use. Add a column to use a new one.
+- `src/scene/melbourne.ts` places the sprites and paints a frame. A frame depends
+  only on the time, weather, and theme, so there is no state to keep.
+- `src/components/Scene.tsx` runs it at 10 frames a second. Each colour is one
+  `<pre>` stacked on the others.
+
+The weather is Melbourne's current weather from Open-Meteo, which is free for
+non-commercial use and needs no key. If the request fails, the scene is sunny and
+the caption leaves out the weather. Light mode is day and dark mode is night.
+
+The scene starts paused for people who prefer reduced motion, everyone gets a
+pause button, and it stops drawing when scrolled out of view.
+
+## Layout
+
+- A 112-character page. Prose is capped at 76 characters.
+- Header: the path to the current page, which is also the breadcrumb, then
+  Projects, Devlog, Resume, and Theme.
+- Home: scene, intro, then projects and recent posts sharing one preview pane,
+  the layout Trail uses. Below 60rem the preview goes away and each project shows
+  its description in the list.
+- Panes are boxes with their title set into the top border.
+- The footer is the contact section on every page.
+- Archives (`/projects`, `/devlog`): title search plus a checklist of
+  technologies or tags. Matching is "any selected tag".
+- Article headings keep their Markdown `##` marks, which show the level without a
+  size change.
 
 ## Theme
 
-With no stored preference, the site follows `prefers-color-scheme`. The
-toggle stores an explicit choice in `localStorage.theme`, and a script in
-`index.html` applies the `.dark` class before first paint.
+With no stored preference, the site follows `prefers-color-scheme`. The toggle
+stores an explicit choice in `localStorage.theme`, and a script in `index.html`
+applies the `.dark` class before first paint.
