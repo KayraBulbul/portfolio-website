@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -10,6 +10,9 @@ import DevlogPost from "./pages/DevlogPost";
 import ProjectArchive from "./pages/ProjectArchive";
 import ProjectDetail from "./pages/ProjectDetail";
 import NotFound from "./pages/NotFound";
+
+// Builds drop this branch, so the switcher never ships.
+const Palettes = import.meta.env.DEV ? lazy(() => import("./dev/Palettes")) : null;
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
@@ -40,6 +43,11 @@ export default function App() {
       </main>
       <Footer />
       <Keys />
+      {Palettes && (
+        <Suspense>
+          <Palettes />
+        </Suspense>
+      )}
     </div>
   );
 }

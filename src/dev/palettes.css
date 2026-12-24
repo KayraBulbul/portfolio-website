@@ -1,0 +1,208 @@
+/* Colour sets to try out in dev. Copy the one you like into tokens.css. */
+
+[data-palette="tram"] {
+  --paper: #e4ebdf;
+  --surface: #d5dfd0;
+  --ink: #12291f;
+  --muted: #4a6054;
+  --rule: #9db09f;
+  --accent: #7f4a00;
+  --glow: #b87400;
+  --water: #2a6573;
+}
+
+.dark[data-palette="tram"],
+.dark [data-palette="tram"] {
+  --paper: #0f211b;
+  --surface: #1a332b;
+  --ink: #f1e8cf;
+  --muted: #9db3a4;
+  --rule: #3d5c51;
+  --accent: #f0b63c;
+  --glow: #f0b63c;
+  --water: #79b0bb;
+}
+
+[data-palette="harbour"] {
+  --paper: #e5ebf4;
+  --surface: #d5deeb;
+  --ink: #14203a;
+  --muted: #485773;
+  --rule: #9caac1;
+  --accent: #93400f;
+  --glow: #c9652a;
+  --water: #1f5c82;
+}
+
+.dark[data-palette="harbour"],
+.dark [data-palette="harbour"] {
+  --paper: #0f192b;
+  --surface: #1a2740;
+  --ink: #e9edf5;
+  --muted: #98a7c2;
+  --rule: #3b4c6b;
+  --accent: #f4a672;
+  --glow: #f4a672;
+  --water: #74b4da;
+}
+
+[data-palette="brick"] {
+  --paper: #eddfcf;
+  --surface: #e0cfbb;
+  --ink: #2c1a12;
+  --muted: #64493a;
+  --rule: #b89f8a;
+  --accent: #92310d;
+  --glow: #c65a24;
+  --water: #28594f;
+}
+
+.dark[data-palette="brick"],
+.dark [data-palette="brick"] {
+  --paper: #1e1411;
+  --surface: #30211b;
+  --ink: #f3e3d0;
+  --muted: #bba392;
+  --rule: #5e483d;
+  --accent: #f0905f;
+  --glow: #f0905f;
+  --water: #8fb8ab;
+}
+
+[data-palette="jacaranda"] {
+  --paper: #ece8f4;
+  --surface: #dfd8ec;
+  --ink: #221736;
+  --muted: #584b74;
+  --rule: #aca0c4;
+  --accent: #75267f;
+  --glow: #b05cc0;
+  --water: #2c558c;
+}
+
+.dark[data-palette="jacaranda"],
+.dark [data-palette="jacaranda"] {
+  --paper: #1a1427;
+  --surface: #2a2140;
+  --ink: #ede7f6;
+  --muted: #ab9fc4;
+  --rule: #4d416b;
+  --accent: #eda3cf;
+  --glow: #eda3cf;
+  --water: #8fb6ea;
+}
+
+[data-palette="amber"] {
+  --paper: #f3ead5;
+  --surface: #e6dabd;
+  --ink: #2b2008;
+  --muted: #65532a;
+  --rule: #bba878;
+  --accent: #8a4500;
+  --glow: #b87000;
+  --water: #5b5a1e;
+}
+
+.dark[data-palette="amber"],
+.dark [data-palette="amber"] {
+  --paper: #130f08;
+  --surface: #251d10;
+  --ink: #ffd27d;
+  --muted: #b8944f;
+  --rule: #58451f;
+  --accent: #ff9f38;
+  --glow: #ff9f38;
+  --water: #d3b13f;
+}
+
+[data-palette="newsprint"] {
+  --paper: #f0f0ee;
+  --surface: #dfdfdc;
+  --ink: #161616;
+  --muted: #525250;
+  --rule: #a9a9a5;
+  --accent: #b01a10;
+  --glow: #d8382c;
+  --water: #3d5a6b;
+}
+
+.dark[data-palette="newsprint"],
+.dark [data-palette="newsprint"] {
+  --paper: #121212;
+  --surface: #242424;
+  --ink: #f0f0ee;
+  --muted: #a3a3a0;
+  --rule: #474745;
+  --accent: #ff7a6b;
+  --glow: #ff7a6b;
+  --water: #93b3c4;
+}
+
+[data-palette="catppuccin"] {
+  --paper: #eff1f5;
+  --surface: #dce0e8;
+  --ink: #3c3f58;
+  --muted: #5c5f77;
+  --rule: #acb0be;
+  --accent: #6f2bd0;
+  --glow: #8839ef;
+  --water: #1450c4;
+}
+
+.dark[data-palette="catppuccin"],
+.dark [data-palette="catppuccin"] {
+  --paper: #1e1e2e;
+  --surface: #313244;
+  --ink: #cdd6f4;
+  --muted: #a6adc8;
+  --rule: #585b70;
+  --accent: #cba6f7;
+  --glow: #fab387;
+  --water: #89b4fa;
+}
+
+/* The switcher. Each row is painted in its own colours. */
+
+.palettes {
+  position: fixed;
+  z-index: 6;
+  right: var(--gutter);
+  bottom: calc(2 * var(--line));
+  border: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.palettes summary {
+  padding-inline: 1ch;
+  cursor: pointer;
+}
+
+.palettes button {
+  display: flex;
+  justify-content: space-between;
+  gap: 3ch;
+  width: 100%;
+  padding-inline: 1ch;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.palettes button::before {
+  content: " " / "";
+  white-space: pre;
+}
+
+.palettes button[aria-pressed="true"]::before {
+  content: ">" / "";
+}
+
+.palettes button span:first-of-type {
+  flex: 1;
+  margin-left: -2ch;
+  text-align: left;
+}
+
+.palettes button:focus-visible {
+  outline-color: var(--ink);
+  outline-offset: -2px;
+}
