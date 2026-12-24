@@ -512,6 +512,7 @@ button {
     flex: none;
     align-content: center;
     height: 17.5em;
+    font-size: min(1em, (100vw - 56ch - 2px) / 31);
     margin-top: calc(var(--line) / 2);
   }
 
