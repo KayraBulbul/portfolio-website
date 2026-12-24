@@ -38,7 +38,7 @@ export default function ProjectArchive() {
       </p>
 
       {filter.results.length > 0 ? (
-        <ul className="rows">
+        <ul className="rows rows--spaced">
           {filter.results.map((project) => (
             <li key={project.slug}>
               <ProjectRow project={project} />
@@ -46,7 +46,7 @@ export default function ProjectArchive() {
           ))}
         </ul>
       ) : (
-        <p className="empty">
+        <p>
           No projects match. Try a different search or clear the filters.
         </p>
       )}

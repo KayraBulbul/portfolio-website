@@ -13,9 +13,12 @@ export default function NotFound({
 }: NotFoundProps) {
   return (
     <div className="page page-head">
-      <h1>{title}</h1>
+      <h1>404</h1>
       <p>
-        The link may be out of date. <Link to={backTo}>{backLabel}</Link>
+        {title}. The link may be out of date.{" "}
+        <Link to={backTo} className="link">
+          {backLabel}
+        </Link>
       </p>
     </div>
   );

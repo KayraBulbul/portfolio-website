@@ -35,15 +35,15 @@ export default function Devlog() {
       </p>
 
       {filter.results.length > 0 ? (
-        <ul className="rows">
+        <ul className="rows rows--spaced">
           {filter.results.map((post) => (
             <li key={post.slug}>
-              <PostRow post={post} showDescription />
+              <PostRow post={post} />
             </li>
           ))}
         </ul>
       ) : (
-        <p className="empty">No posts match. Try a different search or clear the filters.</p>
+        <p>No posts match. Try a different search or clear the filters.</p>
       )}
     </div>
   );

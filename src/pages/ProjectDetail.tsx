@@ -1,4 +1,4 @@
-import { Link, useParams } from "react-router-dom";
+import { useParams } from "react-router-dom";
 import MarkdownContent from "../components/MarkdownContent";
 import NotFound from "./NotFound";
 import { getProjectBySlug } from "../lib/projects";
@@ -20,34 +20,28 @@ export default function ProjectDetail() {
   const { metadata, content } = project;
 
   return (
-    <article className="page article">
-      <Link to="/projects" className="back-link">
-        Projects
-      </Link>
-
-      <header className="article-head">
-        <h1>{metadata.title}</h1>
-        <p className="article-lede">{metadata.description}</p>
-
+    <article className="page">
+      <header className="pane">
+        <h1 className="pane__title">{metadata.title}</h1>
+        <p>{metadata.description}</p>
         <dl className="facts">
           <div>
             <dt>Built with</dt>
             <dd>{metadata.technologies.join(", ")}</dd>
           </div>
-          {(metadata.repositoryUrl || metadata.liveUrl) && (
+          {metadata.liveUrl && (
             <div>
-              <dt>Links</dt>
-              <dd className="facts__links">
-                {metadata.liveUrl && (
-                  <a href={metadata.liveUrl} target="_blank" rel="noreferrer">
-                    Live site
-                  </a>
-                )}
-                {metadata.repositoryUrl && (
-                  <a href={metadata.repositoryUrl} target="_blank" rel="noreferrer">
-                    Source code
-                  </a>
-                )}
+              <dt>Live site</dt>
+              <dd>
+                <ExternalLink href={metadata.liveUrl} />
+              </dd>
+            </div>
+          )}
+          {metadata.repositoryUrl && (
+            <div>
+              <dt>Source code</dt>
+              <dd>
+                <ExternalLink href={metadata.repositoryUrl} />
               </dd>
             </div>
           )}
@@ -55,10 +49,18 @@ export default function ProjectDetail() {
       </header>
 
       {content && (
-        <div className="prose">
+        <div className="prose prose--article">
           <MarkdownContent content={content} />
         </div>
       )}
     </article>
+  );
+}
+
+function ExternalLink({ href }: { href: string }) {
+  return (
+    <a className="link" href={href} target="_blank" rel="noreferrer">
+      {href.replace(/^https:\/\/|\/$/g, "")}
+    </a>
   );
 }

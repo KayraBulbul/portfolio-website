@@ -86,16 +86,7 @@ export default function FilterBar({
             onClick={() => setIsOpen((open) => !open)}
           >
             {buttonText}
-            <svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12">
-              <path
-                d="m3 4.5 3 3 3-3"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.5"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              />
-            </svg>
+            <span aria-hidden="true">{isOpen ? "▴" : "▾"}</span>
           </button>
 
           {isOpen && (
@@ -133,6 +124,7 @@ export default function FilterBar({
               <div className="dropdown__footer">
                 <button
                   type="button"
+                  className="link"
                   onClick={() => {
                     onClear();
                     setOptionQuery("");
@@ -150,7 +142,7 @@ export default function FilterBar({
       {selected.length > 0 && (
         <p className="filters__summary">
           Filtered by {selected.join(", ")}.{" "}
-          <button type="button" onClick={onClear}>
+          <button type="button" className="link" onClick={onClear}>
             Clear filters
           </button>
         </p>

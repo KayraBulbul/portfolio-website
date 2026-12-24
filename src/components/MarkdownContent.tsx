@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import Markdown, { type Components } from "react-markdown";
 import rehypeHighlight from "rehype-highlight";
-import "highlight.js/styles/github-dark.css";
 
 type MarkdownElement = {
   type: "element";
