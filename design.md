@@ -21,19 +21,19 @@ surface recent writing, and make contact easy.
 
 ## Tokens
 
-Canonical values live in `tokens.css`. The colours come from Melbourne's older
-W-class trams: bottle green, cream, and ochre.
+Canonical values live in `tokens.css`. The colours come from newsprint: black
+ink on grey paper, and one red.
 
 | Role                         | Light     | Dark      |
 | ---------------------------- | --------- | --------- |
-| Paper                        | `#e4ebdf` | `#0f211b` |
-| Surface                      | `#d5dfd0` | `#1a332b` |
-| Ink                          | `#12291f` | `#f1e8cf` |
-| Muted                        | `#4a6054` | `#9db3a4` |
-| Rule                         | `#9db09f` | `#3d5c51` |
-| Accent, for text             | `#7f4a00` | `#f0b63c` |
-| Glow, for the scene only     | `#b87400` | `#f0b63c` |
-| Water, also code strings     | `#2a6573` | `#79b0bb` |
+| Paper                        | `#f0f0ee` | `#121212` |
+| Surface                      | `#dfdfdc` | `#242424` |
+| Ink                          | `#161616` | `#f0f0ee` |
+| Muted                        | `#525250` | `#a3a3a0` |
+| Rule                         | `#a9a9a5` | `#474745` |
+| Accent, for text             | `#b01a10` | `#ff7a6b` |
+| Glow, for the scene only     | `#d8382c` | `#ff7a6b` |
+| Water, also code strings     | `#3d5a6b` | `#93b3c4` |
 
 Ink, muted, accent, and water all meet 4.5:1 contrast on paper and surface.
 

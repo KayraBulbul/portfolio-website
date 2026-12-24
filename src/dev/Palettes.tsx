@@ -2,19 +2,19 @@ import { useEffect, useState } from "react";
 import "./palettes.css";
 
 const palettes = [
+  "newsprint",
   "tram",
   "harbour",
   "brick",
   "jacaranda",
   "amber",
-  "newsprint",
   "catppuccin",
 ];
 const wide = window.innerWidth >= 1600;
 
 // Tries out the colour sets in palettes.css. App only loads it in dev.
 export default function Palettes() {
-  const [current, setCurrent] = useState(() => localStorage.getItem("palette") ?? "tram");
+  const [current, setCurrent] = useState(() => localStorage.getItem("palette") ?? "newsprint");
 
   useEffect(() => {
     document.documentElement.dataset.palette = current;
