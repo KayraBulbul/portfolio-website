@@ -33,7 +33,7 @@ export default function FilterBar({
   useEffect(() => {
     if (!isOpen) return;
 
-    function handlePointerDown(event: PointerEvent) {
+    function closeIfOutside(event: Event) {
       if (!containerRef.current?.contains(event.target as Node)) {
         setIsOpen(false);
       }
@@ -45,10 +45,12 @@ export default function FilterBar({
       }
     }
 
-    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("pointerdown", closeIfOutside);
+    document.addEventListener("focusin", closeIfOutside);
     document.addEventListener("keydown", handleKeyDown);
     return () => {
-      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("pointerdown", closeIfOutside);
+      document.removeEventListener("focusin", closeIfOutside);
       document.removeEventListener("keydown", handleKeyDown);
     };
   }, [isOpen]);
