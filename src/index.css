@@ -65,6 +65,10 @@ strong {
   font-weight: 700;
 }
 
+p {
+  text-wrap: pretty;
+}
+
 ul,
 ol {
   list-style: none;
@@ -230,6 +234,7 @@ button {
   margin: calc(var(--line) * -1.5) -1ch calc(var(--line) / 2);
   padding-inline: 1ch;
   background: var(--paper);
+  grid-column: 1 / -1;
 }
 
 .pane__link {
@@ -246,12 +251,28 @@ button {
   padding-block: calc(2 * var(--line));
 }
 
-.site-footer p {
-  max-width: var(--measure);
-}
-
 .site-footer > p {
   margin-top: var(--line);
+}
+
+/* The intro and contact sections split where the homepage browser does. */
+@media (min-width: 60rem) {
+  .intro {
+    display: grid;
+    grid-template-columns: 46ch 1fr;
+    gap: 2ch;
+  }
+
+  .contact {
+    display: grid;
+    grid-template-columns: 44ch 1fr;
+    gap: 0 4ch;
+  }
+
+  .contact .facts {
+    align-content: start;
+    margin-top: 0;
+  }
 }
 
 /* Key hints, only where there is a keyboard to use them */
@@ -355,7 +376,6 @@ button {
 }
 
 .intro {
-  max-width: var(--measure);
   padding-block: calc(2 * var(--line)) var(--line);
 }
 
@@ -511,11 +531,6 @@ button {
   gap: 0 4ch;
 }
 
-.about .pane__title,
-.skills {
-  grid-column: 1 / -1;
-}
-
 .about__bird {
   width: max-content;
   margin: 0 auto var(--line);
@@ -539,6 +554,7 @@ button {
 
 .skills {
   display: grid;
+  grid-column: 1 / -1;
   grid-template-columns: 1fr 1fr;
   gap: var(--line) 2ch;
   margin-top: var(--line);

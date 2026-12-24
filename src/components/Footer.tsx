@@ -14,7 +14,7 @@ const links = [
 export default function Footer() {
   return (
     <footer className="page site-footer">
-      <section id="contact" className="pane">
+      <section id="contact" className="pane contact">
         <h2 className="pane__title">Get in touch</h2>
         <p>
           I&apos;m looking for internships and junior roles in backend,
