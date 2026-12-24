@@ -512,8 +512,13 @@ button {
 
 .about__bird {
   width: max-content;
-  margin-bottom: var(--line);
+  margin: 0 auto var(--line);
   color: var(--accent);
+  text-align: center;
+}
+
+.about__bird pre {
+  text-align: left;
 }
 
 @media (min-width: 60rem) {
