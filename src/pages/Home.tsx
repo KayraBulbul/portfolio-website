@@ -1,9 +1,21 @@
 import { Link } from "react-router-dom";
-import PostRow from "../components/PostRow";
-import ProjectRow from "../components/ProjectRow";
+import Browser from "../components/Browser";
 import Scene from "../components/Scene";
-import { getAllPosts } from "../lib/posts";
-import { getAllProjects, getHomepageProjects } from "../lib/projects";
+
+const bulbul = String.raw`
+                 ,
+                 |\,
+               .-'  '.
+              /    o  \__
+              |       .-_>
+             /       /
+         _.-'       |
+     _.-' .---.     |
+ _.-'_.-''     )   /
+/_.-' '--.__.-'  .'
+             '||'
+     ~~~~~~~~~^^~~~~~~~
+`.slice(1);
 
 const skills = [
   {
@@ -50,36 +62,16 @@ export default function Home() {
           </p>
         </section>
 
-        <section className="pane">
-          <h2 className="pane__title">Projects</h2>
-          <Link to="/projects" className="pane__link link">
-            See all {getAllProjects().length}
-          </Link>
-          <ul className="rows">
-            {getHomepageProjects().map((project) => (
-              <li key={project.slug}>
-                <ProjectRow project={project} />
-              </li>
-            ))}
-          </ul>
-        </section>
+        <Browser />
 
-        <section className="pane">
-          <h2 className="pane__title">Devlog</h2>
-          <Link to="/devlog" className="pane__link link">
-            See all {getAllPosts().length}
-          </Link>
-          <ul className="rows">
-            {getAllPosts().slice(0, 5).map((post) => (
-              <li key={post.slug}>
-                <PostRow post={post} />
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section className="pane">
+        <section className="pane about">
           <h2 className="pane__title">About</h2>
+          <figure className="about__bird">
+            <pre className="ascii" aria-hidden="true">
+              {bulbul}
+            </pre>
+            <figcaption className="muted">A bulbul</figcaption>
+          </figure>
           <div className="prose">
             <p>
               I&apos;m studying a Bachelor of Computer Science at RMIT, with minors

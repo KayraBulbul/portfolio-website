@@ -422,6 +422,105 @@ button {
   color: var(--accent);
 }
 
+/* The browser on the homepage: two lists and a shared preview */
+
+.browser .rows {
+  margin-inline: -1ch;
+}
+
+.browser__preview {
+  display: none;
+}
+
+@media (max-width: 59.99rem) {
+  .browser .rows {
+    display: grid;
+    gap: var(--line);
+  }
+}
+
+@media (min-width: 60rem) {
+  .browser {
+    display: grid;
+    grid-template-columns: 46ch 1fr;
+    gap: 0 2ch;
+  }
+
+  .browser .row[data-current] {
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .browser .row[data-current] .row__meta {
+    color: inherit;
+  }
+
+  .browser .row {
+    display: flex;
+    justify-content: space-between;
+    gap: 2ch;
+  }
+
+  .browser .row__meta {
+    flex: none;
+  }
+
+  .browser .row__text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .browser__preview {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 2 / span 2;
+    min-height: 21lh;
+    padding-bottom: 0;
+  }
+
+  .browser__preview .art {
+    display: grid;
+    flex: none;
+    align-content: center;
+    height: 17.5em;
+    margin-top: calc(var(--line) / 2);
+  }
+
+  .browser__excerpt {
+    flex: 1 0 0;
+    margin-top: var(--line);
+    overflow: hidden;
+    color: var(--muted);
+    white-space: pre-wrap;
+  }
+}
+
+/* About */
+
+.about {
+  display: grid;
+  gap: 0 4ch;
+}
+
+.about .pane__title {
+  grid-column: 1 / -1;
+}
+
+.about__bird {
+  width: max-content;
+  margin-bottom: var(--line);
+  color: var(--accent);
+}
+
+@media (min-width: 60rem) {
+  .about {
+    grid-template-columns: 26ch 1fr;
+  }
+}
+
 .facts {
   display: grid;
   gap: 0 3ch;
