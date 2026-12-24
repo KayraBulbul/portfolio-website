@@ -378,6 +378,14 @@ button {
   margin-right: auto;
 }
 
+/* The weather arrives late and takes a line of its own on phones, so hold its place. */
+@media (max-width: 39.99rem) {
+  .scene__caption {
+    align-content: end;
+    min-height: 2lh;
+  }
+}
+
 .intro {
   padding-block: calc(2 * var(--line)) var(--line);
 }
