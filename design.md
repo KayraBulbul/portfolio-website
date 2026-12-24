@@ -76,6 +76,9 @@ pause button, and it stops drawing when scrolled out of view.
 - Home: scene, intro, then projects and recent posts sharing one preview pane,
   the layout Trail uses. Below 60rem the preview goes away and each project shows
   its description in the list.
+- From 60rem the intro and contact sections split into two columns at the same
+  point as the lists and the preview, so the page keeps one vertical line.
+- About lists the skills in four columns with a rule beside each, or two on phones.
 - Panes are boxes with their title set into the top border.
 - The footer is the contact section on every page.
 - Archives (`/projects`, `/devlog`): title search plus a checklist of
