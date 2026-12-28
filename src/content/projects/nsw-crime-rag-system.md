@@ -4,6 +4,7 @@ description: Retrieval-augmented chatbot over NSW crime statistics. Uses LangCha
 technologies: Python, LangChain, ChromaDB, Ollama, RAG
 repositoryUrl: https://github.com/KayraBulbul/NSW-Crime-RAG-System
 featured: false
+homepage: true
 published: true
 order: 3
 ---
