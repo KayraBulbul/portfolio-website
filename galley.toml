@@ -80,5 +80,17 @@ url = "http://localhost:{port}/devlog/{slug}"
 default_port = 5173
 
 [ai]
-harness = "agy"
+harness = "opencode"
 auto_approve = false
+
+[ai.providers.agy]
+auto_approve = true
+
+[ai.providers.claude]
+auto_approve = true
+
+[ai.providers.codex]
+auto_approve = true
+
+[ai.providers.opencode]
+auto_approve = true

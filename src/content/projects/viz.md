@@ -19,7 +19,7 @@ The tree works in both directions, so it answers "what does this call?" and "who
 
 ## The scanner
 
-A Rust CLI reads the project with Tree-sitter and prints its call graph as versioned JSON, so the graph can be used without Neovim too. It handles eleven languages: TypeScript, JavaScript, TSX, JSX, Python, Rust, Go, Lua, Odin, C, and C++.
+A Rust CLI reads the project with Tree-sitter and prints its call graph as versioned JSON, so the graph can be used without Neovim too. It handles ten languages currently: TypeScript (including TSX), JavaScript (including JSX), Python, Rust, Go, Lua, Odin, C, C++ and C#.
 
 It doesn't need a language server or a build of the project. The graph is cached on disk and rebuilt when files change, and anything in `.gitignore` is skipped.
 
