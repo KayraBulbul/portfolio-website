@@ -4,6 +4,7 @@ description: Gator is a command-line RSS/blog aggregator written in Go. It lets 
 technologies: Go, PostgreSQL, Goose, SQLC
 repositoryUrl: https://github.com/KayraBulbul/gator
 featured: false
+homepage: true
 published: true
 order: 6
 ---

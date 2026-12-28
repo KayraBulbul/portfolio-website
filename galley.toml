@@ -2,6 +2,7 @@
 
 [site]
 name = "Portfolio Website"
+label = "Devlogs"
 content_dir = "src/content/posts"
 extension = "md"
 sort_by = "date"
@@ -49,6 +50,29 @@ body = """
 ## Next steps
 
 """
+
+[[collections]]
+name = "Projects"
+content_dir = "src/content/projects"
+sort_by = "order"
+sort_desc = false
+url = "http://localhost:{port}/projects/{slug}"
+template = """
+## What I built
+
+"""
+fields = [
+  { name = "title", required = true },
+  { name = "description", required = true },
+  { name = "technologies", kind = "list" },
+  { name = "repositoryUrl" },
+  { name = "liveUrl" },
+  { name = "liveLabel" },
+  { name = "featured", kind = "bool", default = "false" },
+  { name = "homepage", kind = "bool", default = "true" },
+  { name = "published", kind = "bool", default = "true" },
+  { name = "order", kind = "number" },
+]
 
 [preview]
 command = "npm run dev"
